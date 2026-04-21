@@ -1,0 +1,43 @@
+﻿@model IEnumerable<ApplicationCore.Model.Response.EmployeeResponse>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h1>Employees</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>EmployeeID</th>
+            <th>Last Name</th>
+            <th>First Name</th>
+            <th>Title</th>
+            <th>City</th>
+            <th>Country</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.EmployeeID</td>
+                <td>@e.LastName</td>
+                <td>@e.FirstName</td>
+                <td>@e.Title</td>
+                <td>@e.City</td>
+                <td>@e.Country</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@e.EmployeeID">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@e.EmployeeID">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@e.EmployeeID">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

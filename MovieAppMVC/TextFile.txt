@@ -1,0 +1,29 @@
+﻿method()
+{
+  code line 1    2s
+  code line 2    1s
+  code line 3    1s
+  method2();     5s
+  method3();     6s
+
+} 15s
+
+
+async 
+await
+
+
+public async void AddNumber(int num1, int num2)
+{
+ await
+}
+
+public Task<int> AddNumber(int num1, int num2)
+{
+  return Task.Run(() =>
+  {
+	// Simulate some work
+	Thread.Sleep(2000);
+	return num1 + num2;
+  });
+}
